@@ -7,6 +7,8 @@
 //! build on. The current contents are intentionally minimal and will evolve as
 //! the Theta sketch MVP takes shape.
 
+pub mod theta;
+
 /// Common result alias used by sketch operations.
 pub type SketchResult<T> = Result<T, SketchError>;
 
@@ -28,33 +30,7 @@ pub trait Estimate {
     fn estimate(&self) -> Self::Output;
 }
 
-/// Minimal placeholder for a Theta sketch, used to drive the first milestone.
-#[derive(Default, Debug, Clone)]
-pub struct ThetaSketch {
-    samples: Vec<u64>,
-}
-
-impl ThetaSketch {
-    /// Creates an empty Theta sketch placeholder.
-    pub fn new() -> Self {
-        Self {
-            samples: Vec::new(),
-        }
-    }
-
-    /// Adds a hashed item to the sketch.
-    pub fn update(&mut self, hash: u64) {
-        self.samples.push(hash);
-    }
-}
-
-impl Estimate for ThetaSketch {
-    type Output = usize;
-
-    fn estimate(&self) -> Self::Output {
-        self.samples.len()
-    }
-}
+pub use theta::ThetaSketch;
 
 #[cfg(test)]
 mod tests {
