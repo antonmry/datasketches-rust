@@ -1,0 +1,6 @@
+[workspace]
+members = ["crates/core"]
+resolver = "2"
+
+[workspace.metadata]
+# Placeholder for shared configuration (e.g., release tooling, lint settings).

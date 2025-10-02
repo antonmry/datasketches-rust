@@ -1,0 +1,12 @@
+[package]
+name = "datasketches-core"
+version = "0.0.1"
+edition = "2021"
+license = "Apache-2.0"
+description = "Core primitives shared by the datasketches-rust workspace."
+publish = false
+
+[lib]
+name = "datasketches_core"
+
+[dependencies]
